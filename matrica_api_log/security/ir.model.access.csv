@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_matrica_api_log_user,matrica.api.log user,model_matrica_api_log,base.group_user,1,1,1,1
+access_matrica_api_config_user,matrica.api.config user,model_matrica_api_config,base.group_user,1,1,1,1

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_school_class_tree" model="ir.ui.view">
+        <field name="name">school.class.tree</field>
+        <field name="model">school.class</field>
+        <field name="arch" type="xml">
+            <tree string="Kelas">
+                <field name="name"/>
+                <field name="homeroom_teacher_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_school_class_form" model="ir.ui.view">
+        <field name="name">school.class.form</field>
+        <field name="model">school.class</field>
+        <field name="arch" type="xml">
+            <form string="Kelas">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="homeroom_teacher_id"/>
+                    </group>
+                    <notebook>
+                        <page string="Siswa">
+                            <field name="student_ids">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="nis"/>
+                                    <field name="gender"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Jadwal">
+                            <field name="schedule_ids">
+                                <tree>
+                                    <field name="day"/>
+                                    <field name="time"/>
+                                    <field name="subject_id"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

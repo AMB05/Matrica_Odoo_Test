@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_school_schedule_tree" model="ir.ui.view">
+        <field name="name">school.schedule.tree</field>
+        <field name="model">school.schedule</field>
+        <field name="arch" type="xml">
+            <tree string="Jadwal">
+                <field name="day"/>
+                <field name="time"/>
+                <field name="class_id"/>
+                <field name="subject_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_school_schedule_form" model="ir.ui.view">
+        <field name="name">school.schedule.form</field>
+        <field name="model">school.schedule</field>
+        <field name="arch" type="xml">
+            <form string="Jadwal">
+                <sheet>
+                    <group>
+                        <field name="day"/>
+                        <field name="time"/>
+                        <field name="class_id"/>
+                        <field name="subject_id"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

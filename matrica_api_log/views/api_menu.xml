@@ -1,0 +1,17 @@
+<odoo>
+    <record id="action_matrica_api_log" model="ir.actions.act_window">
+        <field name="name">API Log</field>
+        <field name="res_model">matrica.api.log</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_matrica_api_config" model="ir.actions.act_window">
+        <field name="name">API Configuration</field>
+        <field name="res_model">matrica.api.config</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_matrica_api_root" name="Matrica API" sequence="20"/>
+    <menuitem id="menu_matrica_api_config" name="Configuration" parent="menu_matrica_api_root" action="action_matrica_api_config" sequence="10"/>
+    <menuitem id="menu_matrica_api_log" name="API Log" parent="menu_matrica_api_root" action="action_matrica_api_log" sequence="20"/>
+</odoo>

@@ -1,0 +1,24 @@
+<odoo>
+    <record id="view_report_wizard_form" model="ir.ui.view">
+        <field name="name">matrica.sale.purchase.excel.wizard.form</field>
+        <field name="model">matrica.sale.purchase.excel.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Sale Purchase Excel Report">
+                <sheet>
+                    <group>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                    </group>
+                    <group>
+                        <field name="file_name" invisible="1"/>
+                        <field name="file_data" filename="file_name" readonly="1"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_generate_excel" type="object" string="Generate Excel" class="btn-primary"/>
+                    <button string="Close" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

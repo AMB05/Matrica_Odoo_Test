@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_school_teacher_tree" model="ir.ui.view">
+        <field name="name">school.teacher.tree</field>
+        <field name="model">school.teacher</field>
+        <field name="arch" type="xml">
+            <tree string="Guru">
+                <field name="name"/>
+                <field name="nip"/>
+                <field name="gender"/>
+                <field name="year_graduation"/>
+                <field name="phone"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_school_teacher_form" model="ir.ui.view">
+        <field name="name">school.teacher.form</field>
+        <field name="model">school.teacher</field>
+        <field name="arch" type="xml">
+            <form string="Guru">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="nip"/>
+                            <field name="gender"/>
+                            <field name="birth_date"/>
+                            <field name="age" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="phone"/>
+                            <field name="address"/>
+                            <field name="last_education"/>
+                            <field name="major"/>
+                            <field name="year_graduation"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Mata Pelajaran">
+                            <field name="subject_ids">
+                                <tree editable="bottom">
+                                    <field name="name"/>
+                                    <field name="major"/>
+                                    <field name="teacher_id" invisible="1"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Kelas Wali">
+                            <field name="class_ids">
+                                <tree>
+                                    <field name="name"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_school_teacher_graph" model="ir.ui.view">
+        <field name="name">school.teacher.graph</field>
+        <field name="model">school.teacher</field>
+        <field name="arch" type="xml">
+            <graph string="Guru Berdasarkan Tahun Lulus" type="bar">
+                <field name="year_graduation" type="row"/>
+                <field name="id" type="measure"/>
+            </graph>
+        </field>
+    </record>
+</odoo>

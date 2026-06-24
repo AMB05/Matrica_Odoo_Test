@@ -1,0 +1,11 @@
+<odoo>
+    <record id="action_report_wizard" model="ir.actions.act_window">
+        <field name="name">Sale Purchase Excel Report</field>
+        <field name="res_model">matrica.sale.purchase.excel.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_report_root" name="Excel Report" sequence="10"/>
+    <menuitem id="menu_report_sale_purchase" name="Sale Purchase Report" parent="menu_report_root" action="action_report_wizard" sequence="10"/>
+</odoo>

@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_student_card">
+        <t t-call="web.html_container">
+            <main>
+                <t t-foreach="docs" t-as="o">
+                    <div class="page">
+                        <div style="text-align:center; margin-bottom:20px;">
+                            <h2>Kartu Siswa</h2>
+                        </div>
+
+                        <table style="width:100%; border-collapse:collapse;">
+                            <tr>
+                                <td style="
+                                    width:22%;
+                                    vertical-align:top;
+                                    text-align:center;
+                                    padding:10px;">
+
+                                    <img t-if="o.photo"
+                                        t-att-src="image_data_uri(o.photo)"
+                                        style="
+                                            width:120px;
+                                            height:150px;
+                                            object-fit:cover;
+                                            border:1px solid #999;
+                                            border-radius:5px;"/>
+                                </td>
+                                <td style="
+                                    width:53%;
+                                    vertical-align:top;
+                                    padding:10px;">
+
+                                    <table style="
+                                        width:100%;
+                                        border:1px solid #444;
+                                        border-collapse:collapse;
+                                        font-size:13px;">
+
+                                        <tr>
+                                            <td style="padding:6px;width:35%;border:1px solid #ddd;">
+                                                <strong>Nama</strong>
+                                            </td>
+                                            <td style="padding:6px;border:1px solid #ddd;">
+                                                <span t-esc="o.name"/>
+                                            </td>
+                                        </tr>
+
+                                        <tr>
+                                            <td style="padding:6px;border:1px solid #ddd;">
+                                                <strong>NIS</strong>
+                                            </td>
+                                            <td style="padding:6px;border:1px solid #ddd;">
+                                                <span t-esc="o.nis"/>
+                                            </td>
+                                        </tr>
+
+                                        <tr>
+                                            <td style="padding:6px;border:1px solid #ddd;">
+                                                <strong>Kelas</strong>
+                                            </td>
+                                            <td style="padding:6px;border:1px solid #ddd;">
+                                                <span t-esc="o.class_id.name"/>
+                                            </td>
+                                        </tr>
+
+                                        <tr>
+                                            <td style="padding:6px;border:1px solid #ddd;">
+                                                <strong>Gender</strong>
+                                            </td>
+                                            <td style="padding:6px;border:1px solid #ddd;">
+                                                <span t-esc="dict(o._fields['gender'].selection).get(o.gender)"/>
+                                            </td>
+                                        </tr>
+
+                                        <tr>
+                                            <td style="padding:6px;border:1px solid #ddd;">
+                                                <strong>Birth Date</strong>
+                                            </td>
+                                            <td style="padding:6px;border:1px solid #ddd;">
+                                                <span t-esc="o.birth_date"/>
+                                            </td>
+                                        </tr>
+
+                                    </table>
+
+                                </td>
+                                <td style="
+                                    width:25%;
+                                    vertical-align:top;
+                                    text-align:center;
+                                    padding:10px;">
+                                    <!-- <img t-att-src="'/report/barcode/QR/%s'%(o.nis)" alt="QR Code"/> -->
+                                    <t t-if="o.nis">
+                                        <img
+                                            t-attf-src="/report/barcode/QR/{{ o.nis }}?width=120&amp;height=120&amp;quiet=0"
+                                            alt="QR Code"
+                                            style="width:120px;height:120px;"/>
+                                    </t>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </t>
+            </main>
+        </t>
+    </template>
+</odoo>

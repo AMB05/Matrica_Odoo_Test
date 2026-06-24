@@ -1,0 +1,46 @@
+<odoo>
+    <record id="view_matrica_api_log_tree" model="ir.ui.view">
+        <field name="name">matrica.api.log.tree</field>
+        <field name="model">matrica.api.log</field>
+        <field name="arch" type="xml">
+            <tree string="API Log">
+                <field name="nama"/>
+                <field name="tanggal"/>
+                <field name="tipe"/>
+                <field name="longitude"/>
+                <field name="latitude"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_matrica_api_log_form" model="ir.ui.view">
+        <field name="name">matrica.api.log.form</field>
+        <field name="model">matrica.api.log</field>
+        <field name="arch" type="xml">
+            <form string="API Log">
+                <sheet>
+                    <group>
+                        <field name="nama"/>
+                        <field name="tanggal"/>
+                        <field name="tipe"/>
+                        <field name="longitude"/>
+                        <field name="latitude"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_matrica_api_log_search" model="ir.ui.view">
+        <field name="name">matrica.api.log.search</field>
+        <field name="model">matrica.api.log</field>
+        <field name="arch" type="xml">
+            <search string="Cari API Log">
+                <field name="nama"/>
+                <field name="tanggal"/>
+                <filter string="Check In" name="check_in" domain="[('tipe','=','check_in')]"/>
+                <filter string="Check Out" name="check_out" domain="[('tipe','=','check_out')]"/>
+            </search>
+        </field>
+    </record>
+</odoo>

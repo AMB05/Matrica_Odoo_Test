@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="school_menu_root" name="School" sequence="10"/>
+
+    <menuitem id="school_menu_master" name="Data" parent="school_menu_root" sequence="10"/>
+
+    <record id="action_school_teacher" model="ir.actions.act_window">
+        <field name="name">Guru</field>
+        <field name="res_model">school.teacher</field>
+        <field name="view_mode">tree,form,graph</field>
+    </record>
+
+    <record id="action_school_class" model="ir.actions.act_window">
+        <field name="name">Kelas</field>
+        <field name="res_model">school.class</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_school_subject" model="ir.actions.act_window">
+        <field name="name">Mata Pelajaran</field>
+        <field name="res_model">school.subject</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_school_student" model="ir.actions.act_window">
+        <field name="name">Siswa</field>
+        <field name="res_model">school.student</field>
+        <field name="view_mode">kanban,tree,form</field>
+    </record>
+
+    <record id="action_school_schedule" model="ir.actions.act_window">
+        <field name="name">Jadwal</field>
+        <field name="res_model">school.schedule</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="school_menu_teacher" name="Guru" parent="school_menu_master" action="action_school_teacher" sequence="10"/>
+    <menuitem id="school_menu_class" name="Kelas" parent="school_menu_master" action="action_school_class" sequence="20"/>
+    <menuitem id="school_menu_subject" name="Mata Pelajaran" parent="school_menu_master" action="action_school_subject" sequence="30"/>
+    <menuitem id="school_menu_student" name="Siswa" parent="school_menu_master" action="action_school_student" sequence="40"/>
+    <menuitem id="school_menu_schedule" name="Jadwal" parent="school_menu_master" action="action_school_schedule" sequence="50"/>
+</odoo>

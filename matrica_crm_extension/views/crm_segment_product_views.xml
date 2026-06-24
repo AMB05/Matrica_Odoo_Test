@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_crm_segment_product_tree" model="ir.ui.view">
+        <field name="name">crm.segment.product.tree</field>
+        <field name="model">crm.segment.product</field>
+        <field name="arch" type="xml">
+            <tree string="Segment Product">
+                <field name="name"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_crm_segment_product_form" model="ir.ui.view">
+        <field name="name">crm.segment.product.form</field>
+        <field name="model">crm.segment.product</field>
+        <field name="arch" type="xml">
+            <form string="Segment Product">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="active"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_crm_segment_product" model="ir.actions.act_window">
+        <field name="name">Segment Product</field>
+        <field name="res_model">crm.segment.product</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_crm_segment_product"
+              name="Segment Product"
+              parent="crm.crm_menu_config"
+              action="action_crm_segment_product"
+              sequence="20"/>
+</odoo>
